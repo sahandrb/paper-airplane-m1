@@ -91,9 +91,7 @@ Show plots opens the Matplotlib figures. Export writes PNG and CSV files into `o
 ## References
 
 MA Amiri Atashgah,
-Dynamic Systems Modeling and Simulation,
-YouTube Course:
--https://youtube.com/playlist?list=PLC_15c6Jqkffk3kzR83NeFxckuQ8BlfPU&si=TSSnv2SU9efLekK_
+Dynamic Systems Modeling and Simulation,YouTube Course: https://youtube.com/playlist?list=PLC_15c6Jqkffk3kzR83NeFxckuQ8BlfPU&si=TSSnv2SU9efLekK_
 
 
 
