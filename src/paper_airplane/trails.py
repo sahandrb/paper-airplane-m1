@@ -56,6 +56,7 @@ class Session:
 
     phase: str = "prelaunch"
     speed: float = 1.0
+    paused: bool = False
     t_sim: float = 0.0
     flight: Trajectory | None = None
     flight_v0: float = 0.0

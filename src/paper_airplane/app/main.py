@@ -11,7 +11,8 @@ from dataclasses import replace
 import pygame
 
 from paper_airplane.app.about import ABOUT_LINES, CAPTION, CREDIT, FOOTER, HINT
-from paper_airplane.app.audio import FlightAudio
+from paper_airplane.app.audio import SAMPLES_PER_FRAME, FlightAudio
+from paper_airplane.app.capture import WindowCapture
 from paper_airplane.app.actors import draw_pose, draw_preview_path, load_flight_art
 from paper_airplane.app.background import draw_world, load_scenery, project_root
 from paper_airplane.app.camera import follow_camera, prelaunch_camera
@@ -130,6 +131,7 @@ def _loop(config: Config, *, frame_limit: int | None, splash_s: float) -> int:
     heatmap_cache = HeatmapCache()
     audio = FlightAudio()
     audio.start()
+    capture = WindowCapture()
     dragging: str | None = None
     clock = pygame.time.Clock()
     showing_splash = splash_s > 0.0
@@ -139,101 +141,123 @@ def _loop(config: Config, *, frame_limit: int | None, splash_s: float) -> int:
     show_minimap = False
     frames = 0
 
-    while True:
-        dt = min(clock.tick(_TARGET_FPS) / 1000.0, 0.05)
-        if showing_splash and time.perf_counter() >= splash_deadline:
-            showing_splash = False
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                return 0
-            if showing_splash and event.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
+    try:
+        while True:
+            raw_dt = clock.tick(_TARGET_FPS) / 1000.0
+            dt = min(raw_dt, 0.05)
+            if showing_splash and time.perf_counter() >= splash_deadline:
                 showing_splash = False
-                continue
-            if event.type == pygame.MOUSEWHEEL and legend_scroll_hit(pygame.mouse.get_pos()):
-                session.book = scroll_legend(session.book, -event.y, config)
-                continue
-            locked = about_open or quit_prompt
-            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and not locked:
-                inputs, session, dragging, finished = _on_click(
-                    inputs,
-                    session,
-                    event.pos,
-                    config,
-                    screen.get_width(),
-                    screen.get_height(),
-                    overlays,
-                    heatmap_cache,
-                    screen,
-                    audio,
-                )
-                if finished:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
                     return 0
-            elif event.type == pygame.MOUSEMOTION and dragging is not None and not locked:
-                if session.phase != "playing":
-                    inputs = _set_slider(inputs, dragging, event.pos[0], config, screen.get_height())
-            elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
-                dragging = None
-            elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_m and not about_open and not quit_prompt:
-                    show_minimap = not show_minimap
+                if showing_splash and event.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
+                    showing_splash = False
                     continue
-                if event.key == pygame.K_n and not about_open and not quit_prompt:
-                    audio.toggle_mute()
+                if event.type == pygame.MOUSEWHEEL and legend_scroll_hit(pygame.mouse.get_pos()):
+                    session.book = scroll_legend(session.book, -event.y, config)
                     continue
-                inputs, session, about_open, quit_prompt, finished = _on_flight_key(
-                    event.key,
-                    inputs,
-                    session,
-                    config,
-                    about_open,
-                    quit_prompt,
-                    overlays,
-                    heatmap_cache,
-                    screen,
-                    audio,
-                )
-                if finished:
-                    return 0
-        if inputs.mode == "heatmap" and not showing_splash and (heatmap_cache.grid is None or heatmap_cache.force):
-            def _heatmap_progress(done: int, total: int) -> None:
-                draw_progress(screen, "Landing-range grid", 0.0 if total == 0 else done / total)
-                pygame.display.flip()
-                pygame.event.pump()
+                locked = about_open or quit_prompt
+                if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and not locked:
+                    inputs, session, dragging, finished = _on_click(
+                        inputs,
+                        session,
+                        event.pos,
+                        config,
+                        screen.get_width(),
+                        screen.get_height(),
+                        overlays,
+                        heatmap_cache,
+                        screen,
+                        audio,
+                        capture,
+                    )
+                    if finished:
+                        return 0
+                elif event.type == pygame.MOUSEMOTION and dragging is not None and not locked:
+                    if session.phase != "playing":
+                        inputs = _set_slider(inputs, dragging, event.pos[0], config, screen.get_height())
+                elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+                    dragging = None
+                elif event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_m and not about_open and not quit_prompt:
+                        show_minimap = not show_minimap
+                        continue
+                    if event.key == pygame.K_n and not about_open and not quit_prompt:
+                        audio.toggle_mute()
+                        continue
+                    if event.key == pygame.K_F9 and not about_open and not quit_prompt:
+                        capture.toggle(screen.get_width(), screen.get_height())
+                        continue
+                    inputs, session, about_open, quit_prompt, finished = _on_flight_key(
+                        event.key,
+                        inputs,
+                        session,
+                        config,
+                        about_open,
+                        quit_prompt,
+                        overlays,
+                        heatmap_cache,
+                        screen,
+                        audio,
+                    )
+                    if finished:
+                        return 0
+            if inputs.mode == "heatmap" and not showing_splash and (heatmap_cache.grid is None or heatmap_cache.force):
+                def _heatmap_progress(done: int, total: int) -> None:
+                    draw_progress(screen, "Landing-range grid", 0.0 if total == 0 else done / total)
+                    pygame.display.flip()
+                    pygame.event.pump()
 
-            ensure_heatmap(heatmap_cache, config, _heatmap_progress)
-        if session.phase != "playing":
-            preview_path, cache_key = _refresh_preview(preview_path, cache_key, inputs, config)
-        session = _advance(session, dt, overlays)
-        airspeed = 0.0
-        if session.phase == "playing" and session.flight is not None:
-            airspeed = float(sample_at(session.flight, session.t_sim).v)
-        audio.update(session.phase, airspeed, v_star(config), dt)
-        if session.phase == "prelaunch":
-            camera = prelaunch_camera(config)
-        elif session.flight is not None:
-            played = sample_at(session.flight, session.t_sim)
-            camera = follow_camera(camera, played.r, played.h, dt, config)
-        _draw_frame(
-            screen,
-            camera,
-            config,
-            scenery,
-            art,
-            inputs,
-            preview_path,
-            session,
-            showing_splash=showing_splash,
-            about_open=about_open,
-            quit_prompt=quit_prompt,
-            overlays=overlays,
-            heatmap=heatmap_cache.grid,
-            show_minimap=show_minimap,
-            sound_muted=audio.muted,
-        )
-        pygame.display.flip()
-        frames += 1
-        if frame_limit is not None and frames >= frame_limit:
-            return 0
+                ensure_heatmap(heatmap_cache, config, _heatmap_progress)
+            if session.phase != "playing":
+                preview_path, cache_key = _refresh_preview(preview_path, cache_key, inputs, config)
+            session = _advance(session, dt, overlays)
+            if session.phase != "playing" and (session.paused or audio.frozen):
+                session.paused = False
+                audio.resume()
+            airspeed = 0.0
+            motion_dt = 0.0 if session.paused else dt
+            if session.phase == "playing" and session.flight is not None:
+                airspeed = float(sample_at(session.flight, session.t_sim).v)
+            if not session.paused:
+                audio.update(session.phase, airspeed, v_star(config), dt)
+            if session.phase == "prelaunch":
+                camera = prelaunch_camera(config)
+            elif session.flight is not None:
+                played = sample_at(session.flight, session.t_sim)
+                camera = follow_camera(camera, played.r, played.h, motion_dt, config)
+            _draw_frame(
+                screen,
+                camera,
+                config,
+                scenery,
+                art,
+                inputs,
+                preview_path,
+                session,
+                showing_splash=showing_splash,
+                about_open=about_open,
+                quit_prompt=quit_prompt,
+                overlays=overlays,
+                heatmap=heatmap_cache.grid,
+                show_minimap=show_minimap,
+                sound_muted=audio.muted,
+                paused=session.paused,
+                recording=capture.active,
+                capture_note=capture.note,
+            )
+            if capture.active:
+                _draw_rec_mark(screen)
+            if capture.active:
+                capture.write_surface_realtime(screen, audio.render, raw_dt)
+            else:
+                audio.render(SAMPLES_PER_FRAME)
+            pygame.display.flip()
+            frames += 1
+            if frame_limit is not None and frames >= frame_limit:
+                return 0
+    finally:
+        capture.stop()
 
 
 def _refresh_preview(
@@ -307,7 +331,7 @@ def _apply_launch_key(key: int, inputs: LaunchInputs, config: Config) -> LaunchI
 
 def _advance(session: Session, dt_s: float, overlays: Overlays) -> Session:
     """Move simulation time and grow the active trail. A finished clip freezes."""
-    if session.phase != "playing" or session.flight is None:
+    if session.paused or session.phase != "playing" or session.flight is None:
         return session
     t_final = float(session.flight.t[-1])
     session.t_sim = advance_time(session.t_sim, dt_s, session.speed, t_final)
@@ -385,7 +409,9 @@ def _launch(
     session.flight_gamma_deg = inputs.gamma0_deg
     session.flight_mode = inputs.mode
     session.note = ""
+    session.paused = False
     if audio is not None:
+        audio.resume()
         audio.play_whoosh()
     return session
 
@@ -499,21 +525,29 @@ def _on_click(
     heatmap_cache: HeatmapCache,
     screen: pygame.Surface,
     audio: FlightAudio,
+    capture: WindowCapture,
 ) -> tuple[LaunchInputs, Session, str | None, bool]:
     if session.phase == "frozen":
         for name, rect in result_hits(width, height):
             if rect.collidepoint(pos):
                 return _on_result(name, inputs, session, config, overlays, heatmap_cache)
     name = hit_test(pos, mode=inputs.mode, height=height)
+    if name == "record":
+        capture.toggle(width, height)
+        return inputs, session, None, False
+    if name == "pause":
+        return inputs, _toggle_pause(session, audio), None, False
     if name == "recompute":
         heatmap_cache.force = True
         return inputs, session, None, False
     if name == "launch" and session.phase != "playing":
         return inputs, _launch(session, inputs, config, overlays, screen, audio), None, False
     if name == "reset":
+        audio.resume()
         overlays.clear()
         return inputs, cleared(session), None, False
     if name == "restart":
+        audio.resume()
         overlays.clear()
         return inputs, returned(session), None, False
     if session.phase == "playing":
@@ -563,6 +597,8 @@ def _on_flight_key(
     about_open, quit_prompt, finished = _on_key(key, about_open, quit_prompt)
     if finished or about_open or quit_prompt:
         return inputs, session, about_open, quit_prompt, finished
+    if key == pygame.K_SPACE and session.phase == "playing":
+        return inputs, _toggle_pause(session, audio), about_open, quit_prompt, False
     if key in (pygame.K_MINUS, pygame.K_LEFTBRACKET):
         session.speed = cycle_speed(session.speed, -1)
         return inputs, session, about_open, quit_prompt, False
@@ -578,9 +614,11 @@ def _on_flight_key(
     if key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER) and session.phase != "playing":
         return inputs, _launch(session, inputs, config, overlays, screen, audio), about_open, quit_prompt, False
     if key == pygame.K_r:
+        audio.resume()
         overlays.clear()
         return inputs, cleared(session), about_open, quit_prompt, False
     if key == pygame.K_t:
+        audio.resume()
         overlays.clear()
         return inputs, returned(session), about_open, quit_prompt, False
     if key == pygame.K_h and session.phase != "playing":
@@ -607,6 +645,9 @@ def _draw_frame(
     heatmap: HeatmapResult | None,
     show_minimap: bool = False,
     sound_muted: bool = False,
+    paused: bool = False,
+    recording: bool = False,
+    capture_note: str = "",
 ) -> None:
     heatmap_on = inputs.mode == "heatmap" and heatmap is not None and not showing_splash
     if heatmap_on:
@@ -665,6 +706,9 @@ def _draw_frame(
             show_readouts=session.phase == "prelaunch",
             show_reference=shows_reference_ground(inputs.mode, session.book),
             sound_muted=sound_muted,
+            paused=paused,
+            recording=recording,
+            capture_note=capture_note,
         )
         draw_legend(screen, session.book, config)
         draw_buckle_banner(screen, inputs)
@@ -716,6 +760,25 @@ def _draw_frame(
         _draw_about(screen)
     if quit_prompt:
         _draw_quit(screen)
+
+
+def _toggle_pause(session: Session, audio: FlightAudio) -> Session:
+    """Freeze or continue a flight. Sound stays on the same sample."""
+    if session.phase != "playing":
+        return session
+    session.paused = not session.paused
+    if session.paused:
+        audio.freeze()
+    else:
+        audio.resume()
+    return session
+
+
+def _draw_rec_mark(screen: pygame.Surface) -> None:
+    """A small mark in the corner so a recording shows that it is live."""
+    pygame.draw.circle(screen, WARNING, (screen.get_width() - 28, 22), 6)
+    label = label_font(13).render("REC", True, WARNING)
+    screen.blit(label, (screen.get_width() - 40 - label.get_width(), 14))
 
 
 def _on_key(key: int, about_open: bool, quit_prompt: bool) -> tuple[bool, bool, bool]:

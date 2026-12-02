@@ -62,7 +62,8 @@ Before launch, sliders and the mouse set \(V_0\) and \(\gamma_0\). Tab cycles Re
 | --- | --- |
 | 1 / 2 / 3 / 4 | Presets A, B, C, D |
 | Tab | Cycle mode |
-| Space or Enter | Launch |
+| Space or Enter | Launch. During flight, Space pauses and resumes; the picture and the sound both freeze |
+| F9 | Record or stop. The mp4 is only this window, with flight sound and the microphone |
 | R | RESET (clear trails and legend, return to the launcher) |
 | T | RESTART (return to the launcher, keep trails) |
 | H | Drop A–D Reference trails |
@@ -71,6 +72,8 @@ Before launch, sliders and the mouse set \(V_0\) and \(\gamma_0\). Tab cycles Re
 | A | About panel (close with A or Esc) |
 | Esc | Close About, or quit prompt; during flight, abort and keep the partial trail |
 | - / = or [ / ] | Playback speed 0.25× / 1× / 4× |
+
+PAUSE and REC are on the ground bar. A recording is written to `outputs/capture_YYYYMMDD_HHMMSS.mp4`. Pause freezes the picture and the flight sound, and the recording keeps going so a microphone explanation is included.
 
 RESET clears trails. RESTART flies again and keeps them.
 
