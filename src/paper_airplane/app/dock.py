@@ -50,6 +50,8 @@ def dock_hits(ground_y: int = 548) -> tuple[HitBox, ...]:
         HitBox("launch", pygame.Rect(500, row, 88, 24)),
         HitBox("reset", pygame.Rect(596, row, 88, 24)),
         HitBox("restart", pygame.Rect(692, row, 100, 24)),
+        HitBox("pause", pygame.Rect(912, row, 80, 24)),
+        HitBox("record", pygame.Rect(1000, row, 72, 24)),
         HitBox("slider-v0", pygame.Rect(16, track, 460, 20)),
         HitBox("slider-gamma", pygame.Rect(496, track, 420, 20)),
     )
@@ -115,6 +117,9 @@ def draw_dock(
     show_readouts: bool = True,
     show_reference: bool = False,
     sound_muted: bool = False,
+    paused: bool = False,
+    recording: bool = False,
+    capture_note: str = "",
 ) -> None:
     """One bar over the ground strip. Call this after the airplane."""
     top = config.ground_screen_y0 + 8
@@ -130,6 +135,23 @@ def draw_dock(
     _button(screen, _track("launch", config.ground_screen_y0), "LAUNCH", False, ACCENT)
     _button(screen, _track("reset", config.ground_screen_y0), "RESET", False, ACCENT)
     _button(screen, _track("restart", config.ground_screen_y0), "RESTART", False, ACCENT)
+    _button(
+        screen,
+        _track("pause", config.ground_screen_y0),
+        "RESUME" if paused else "PAUSE",
+        paused,
+        ACCENT,
+    )
+    _button(
+        screen,
+        _track("record", config.ground_screen_y0),
+        "STOP" if recording else "REC",
+        recording,
+        WARNING if recording else ACCENT,
+    )
+    if capture_note:
+        note = label_font(12).render(capture_note, True, WARNING)
+        screen.blit(note, (16, config.ground_screen_y0 + 41))
     _draw_slider(
         screen,
         "slider-v0",
