@@ -1,6 +1,6 @@
 # Paper Airplane Flight Lab
 
-Developed by Sahand Ranjbaripour, Advanced Flight Dynamics course project under Dr. M. A. Amiri Atashgah, University of Tehran
+Designed and built by **Sahand Ranjbaripour** · Advanced Flight Dynamics project (Dr. M. A. Amiri Atashgah), University of Tehran
 
 A 2D, side-view engineering lab for the point-mass paper airplane in Robert F. Stengel, *Flight Dynamics* (2005), Example 1.3-1. It reproduces the professor's four cases and is meant to show equilibrium glide, the phugoid, and why a fast throw loops. It is not a game: there is no score or crash. Airflow loudness follows true airspeed.
 
@@ -141,18 +141,18 @@ Dynamic Systems Modeling and Simulation,YouTube Course: https://youtube.com/play
 
 ## Asset attribution
 
-The dart, dusk field, catapult, and scene preview are AI-generated images made for this project. They are not photographs. See [assets/ATTRIBUTION.md](assets/ATTRIBUTION.md).
+The dart, dusk field, catapult, and scene preview images were made for this project; they are illustrations, not photographs. The airflow and launch sounds are synthesized with numpy. See [assets/ATTRIBUTION.md](assets/ATTRIBUTION.md).
 
-## Scientific Background and Academic Contribution
+## About the Project
 
-This simulator is an implementation and graphical extension of the paper-airplane example used in the **Advanced Flight Dynamics** course at the **University of Tehran**, taught by **Dr. M. A. Amiri Atashgah** ([@atashgah](https://github.com/atashgah)). The problem definition, aerodynamic model, equations of motion and theoretical framework come from the course materials and the instructor's teaching.
+Sahand Ranjbaripour designed and built this simulator: the software architecture, the numerical simulation (adaptive RK integration, best-glide trim, linearized phugoid analysis, Monte Carlo and launch-condition heatmap), the interactive visualization and audio, the automated test suite, and the documentation.
 
-Software design, implementation, visualization and documentation: Sahand Ranjbaripour.
+The starting point is the paper-airplane example (Stengel, Example 1.3-1) taught in the **Advanced Flight Dynamics** course at the **University of Tehran** by **Dr. M. A. Amiri Atashgah** ([@atashgah](https://github.com/atashgah)). The point-mass equations of motion and the homework constants follow the course.
 
 ## Author
 
-Sahand Ranjbaripour ([@sahandrb](https://github.com/sahandrb)) — MSc student in Aerospace Engineering (Flight Dynamics & Control), University of Tehran, under the course instruction of Dr. M. A. Amiri Atashgah.
+**Sahand Ranjbaripour** ([@sahandrb](https://github.com/sahandrb)), creator and developer. MSc student in Aerospace Engineering, University of Tehran.
 
 ## Acknowledgments
 
-Course project for the Advanced Flight Dynamics course at the University of Tehran under Dr. M. A. Amiri Atashgah. The flight model follows Robert F. Stengel, *Flight Dynamics* (Princeton University Press, 2005), Example 1.3-1. Dr. M. A. Amiri Atashgah is the course supervisor, not a co-author of the software.
+Thanks to Dr. M. A. Amiri Atashgah for the Advanced Flight Dynamics course and the problem that started this project. The flight model follows Robert F. Stengel, *Flight Dynamics* (Princeton University Press, 2005), Example 1.3-1.

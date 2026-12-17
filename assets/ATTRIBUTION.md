@@ -1,8 +1,6 @@
 # Asset attribution
 
-The images in this project are AI-generated images made for the Paper Airplane Flight Lab. They are not photographs of a real aircraft, field, or launcher.
-
-Sahand Ranjbaripour commissioned them for this project.
+The images in this project were made specifically for the Paper Airplane Flight Lab. They are illustrations, not photographs of a real aircraft, field, or launcher.
 
 ## Runtime images
 
