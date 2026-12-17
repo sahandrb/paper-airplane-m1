@@ -1,5 +1,7 @@
 # Paper Airplane Flight Lab
 
+[![Tests](https://github.com/sahandrb/paper-airplane-m1/actions/workflows/tests.yml/badge.svg)](https://github.com/sahandrb/paper-airplane-m1/actions/workflows/tests.yml)
+
 Designed and built by **Sahand Ranjbaripour** · Advanced Flight Dynamics project (Dr. M. A. Amiri Atashgah), University of Tehran
 
 A 2D, side-view engineering lab for the point-mass paper airplane in Robert F. Stengel, *Flight Dynamics* (2005), Example 1.3-1. It reproduces the professor's four cases and is meant to show equilibrium glide, the phugoid, and why a fast throw loops. It is not a game: there is no score or crash. Airflow loudness follows true airspeed.
