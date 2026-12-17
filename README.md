@@ -1,8 +1,12 @@
 # Paper Airplane Flight Lab
 
-Developed by Sahand Ranjbaripour, Flight Dynamics course project under Prof. Amiri Atashgah, University of Tehran
+Developed by Sahand Ranjbaripour, Advanced Flight Dynamics course project under Dr. M. A. Amiri Atashgah, University of Tehran
 
 A 2D, side-view engineering lab for the point-mass paper airplane in Robert F. Stengel, *Flight Dynamics* (2005), Example 1.3-1. It reproduces the professor's four cases and is meant to show equilibrium glide, the phugoid, and why a fast throw loops. It is not a game: there is no score or crash. Airflow loudness follows true airspeed.
+
+![Presets A–D launched together: the slower throws glide, D loops](docs/images/hook_four_throws.gif)
+
+*Presets A–D launched together from 2 m. The slower throws glide down, D loops, and the clip ends on the question: throw harder, fly farther?*
 
 ![Flight lab window](docs/images/flight_lab.png)
 
@@ -20,6 +24,24 @@ A 2D, side-view engineering lab for the point-mass paper airplane in Robert F. S
 ## Physics in one paragraph
 
 The state is true airspeed \(V\), flight-path angle \(\gamma\), altitude \(h\), and range \(r\). Dynamic pressure is \(\tfrac{1}{2}\rho V^2\). Lift and drag use the constant coefficients at \((L/D)_{\max}\). The path equations are the professor's: drag and the gravity component change \(V\), lift and the gravity component change \(\gamma\), and \(\dot h = V\sin\gamma\), \(\dot r = V\cos\gamma\). The dart is drawn at the instantaneous pitch \(\theta = \alpha_* + \gamma\). Angle of attack stays at \(\alpha_*\). There is no pitch inertia, wind, or stall. Homework constants are \(S = 0.017\,\mathrm{m}^2\), \(AR = 0.86\), Oswald efficiency \(e = 0.9\), \(m = 0.003\,\mathrm{kg}\), \(g = 9.8\,\mathrm{m/s}^2\), \(\rho = 1.225\,\mathrm{kg/m}^3\), \(C_{D0} = 0.02\), and an initial height of \(2\,\mathrm{m}\).
+
+### Best glide
+
+![Preset A, best glide, Physical mode](docs/images/best_glide_preset_a.gif)
+
+*Preset A in Physical mode: launched at \(V^* = 3.55\,\mathrm{m/s}\) and \(\gamma^* = -10.28^\circ\), the dart holds the best-glide path and lands at \(11.0\,\mathrm{m}\) from a height of \(2\,\mathrm{m}\) (\(L/D = 5.51\)).*
+
+### Phugoid
+
+![Preset B, level throw at V*, Phugoid mode](docs/images/phugoid_preset_b.gif)
+
+*Preset B, thrown level at \(V_0 = V^* = 3.55\,\mathrm{m/s}\): speed and height oscillate out of step as the dart trades kinetic and potential energy. The speed peaks are about \(1.64\,\mathrm{s}\) apart; the linearized phugoid has period \(T = 1.64\,\mathrm{s}\) and damping ratio \(\zeta = 0.19\).*
+
+### Why a fast throw loops
+
+![Preset D, loop in Reference mode](docs/images/loop_preset_d.gif)
+
+*Preset D, \(V_0 = 3V^* = 10.65\,\mathrm{m/s}\) and level: at launch the lift is \(L/W = 8.86\) times the weight, so the path turns up and goes all the way around one full loop. The path angle reaches \(\gamma_{\max} = 388.7^\circ\) and the peak height is \(4.42\,\mathrm{m}\).*
 
 ## Install
 
@@ -55,6 +77,10 @@ python -m paper_airplane --heatmap
 Generated plots and CSV files go under `outputs/` (gitignored).
 
 ## Controls
+
+![Flight lab demo: presets 1–4, Tab for mode, Space to launch, P for plots](docs/images/flight_lab_demo.gif)
+
+*Using the lab: keys 1–4 pick presets A–D, Tab changes the mode, Space launches, and P shows the plots.*
 
 Before launch, sliders and the mouse set \(V_0\) and \(\gamma_0\). Tab cycles Reference, Physical, Phugoid, Monte Carlo, and Heatmap.
 
@@ -117,10 +143,16 @@ Dynamic Systems Modeling and Simulation,YouTube Course: https://youtube.com/play
 
 The dart, dusk field, catapult, and scene preview are AI-generated images made for this project. They are not photographs. See [assets/ATTRIBUTION.md](assets/ATTRIBUTION.md).
 
+## Scientific Background and Academic Contribution
+
+This simulator is an implementation and graphical extension of the paper-airplane example used in the **Advanced Flight Dynamics** course at the **University of Tehran**, taught by **Dr. M. A. Amiri Atashgah** ([@atashgah](https://github.com/atashgah)). The problem definition, aerodynamic model, equations of motion and theoretical framework come from the course materials and the instructor's teaching.
+
+Software design, implementation, visualization and documentation: Sahand Ranjbaripour.
+
 ## Author
 
-Sahand Ranjbaripour (https://github.com/sahandrb).
+Sahand Ranjbaripour ([@sahandrb](https://github.com/sahandrb)) — MSc student in Aerospace Engineering (Flight Dynamics & Control), University of Tehran, under the course instruction of Dr. M. A. Amiri Atashgah.
 
 ## Acknowledgments
 
-Course project for the Flight Dynamics course at the University of Tehran under Prof. Amiri Atashgah. The flight model follows Robert F. Stengel, *Flight Dynamics* (Princeton University Press, 2005), Example 1.3-1. Prof. Amiri Atashgah is the course supervisor, not a co-author of the software.
+Course project for the Advanced Flight Dynamics course at the University of Tehran under Dr. M. A. Amiri Atashgah. The flight model follows Robert F. Stengel, *Flight Dynamics* (Princeton University Press, 2005), Example 1.3-1. Dr. M. A. Amiri Atashgah is the course supervisor, not a co-author of the software.
