@@ -35,14 +35,22 @@ button, input { font: inherit; touch-action: manipulation; }
 }
 
 header {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "kicker best"
+    "title best"
+    "byline byline";
+  column-gap: 12px;
+  row-gap: 1px;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px 8px;
+  padding: 12px 14px 10px;
 }
 
+.brand { display: contents; }
+
 .kicker {
+  grid-area: kicker;
   margin: 0;
   font-size: 0.68rem;
   letter-spacing: 0.16em;
@@ -51,6 +59,7 @@ header {
 }
 
 h1 {
+  grid-area: title;
   margin: 1px 0 0;
   font-size: 1.35rem;
   line-height: 1.1;
@@ -58,7 +67,75 @@ h1 {
   font-weight: 700;
 }
 
+.byline {
+  grid-area: byline;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.byline-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  min-width: 0;
+}
+
+.byword {
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.byline-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--paper);
+  font-size: 0.92rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-decoration: none;
+  padding: 0 1px;
+}
+
+.byline-name:hover { color: #fff; }
+
+.gh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #1c1408;
+  background: linear-gradient(180deg, #ffe7a3 0%, #e7b34a 100%);
+  border: 1px solid rgba(255, 244, 214, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 16px rgba(224, 122, 58, 0.22);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.gh-badge:hover { filter: brightness(1.05); }
+
+.gh-badge:active { transform: translateY(1px); }
+
+.gh-mark { display: block; flex: none; }
+
 .best {
+  grid-area: best;
+  justify-self: end;
   margin: 0;
   border: 1px solid rgba(240, 193, 74, 0.5);
   background: rgba(240, 193, 74, 0.12);
@@ -284,7 +361,9 @@ canvas {
 
 .presets button:focus-visible,
 .actions button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+.byline a:focus-visible,
+.credit a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -409,11 +488,29 @@ input[type="range"]::-moz-range-thumb {
 
 .credit {
   margin: 0;
-  padding: 0 12px 12px;
-  color: var(--dim);
-  font-size: 0.72rem;
+  padding: 2px 14px 14px;
+  color: #d5dde6;
+  font-size: 0.84rem;
   text-align: center;
-  line-height: 1.35;
+  line-height: 1.45;
+}
+
+.credit a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0 3px;
+  color: #f8e7b0;
+  font-weight: 700;
+  line-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: rgba(240, 193, 74, 0.75);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.credit a:hover {
+  color: #fff6d8;
+  text-decoration-color: var(--accent);
 }
 
 @media (min-width: 980px) {
@@ -425,9 +522,22 @@ input[type="range"]::-moz-range-thumb {
     min-height: 100dvh;
   }
 
-  header { grid-column: 1 / -1; padding: 14px 18px 10px; }
+  header {
+    grid-column: 1 / -1;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "kicker kicker kicker best"
+      "title byline . best";
+    column-gap: 16px;
+    row-gap: 2px;
+    padding: 14px 18px 12px;
+  }
 
-  h1 { font-size: 1.6rem; }
+  h1 { margin: 0; font-size: 1.6rem; }
+
+  .byline { margin: 0 0 1px; }
+
+  .byline-name { font-size: 1rem; }
 
   .stage {
     grid-column: 1;
@@ -464,9 +574,21 @@ input[type="range"]::-moz-range-thumb {
     height: 100dvh;
   }
 
-  header { grid-column: 1 / -1; padding: 6px 10px; }
+  header {
+    grid-column: 1 / -1;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "kicker title byline best";
+    column-gap: 12px;
+    padding: 6px 10px;
+  }
 
-  h1 { font-size: 1.05rem; }
+  h1 { margin: 0; font-size: 1.05rem; }
+
+  .byline { margin: 0; }
+
+  .byline-id, .byline-name, .gh-badge { min-height: 32px; }
+
+  .byline-name { font-size: 0.82rem; padding: 0 1px; }
 
   .stage {
     grid-column: 1;
