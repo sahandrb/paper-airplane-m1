@@ -6,7 +6,7 @@ Designed and built by **Sahand Ranjbaripour** · Advanced Flight Dynamics projec
 
 A 2D, side-view engineering lab for the point-mass paper airplane in Robert F. Stengel, *Flight Dynamics* (2005), Example 1.3-1. It reproduces the professor's four cases and is meant to show equilibrium glide, the phugoid, and why a fast throw loops. The desktop window is that lab: airflow loudness follows true airspeed, and a flight is not scored there.
 
-The same model runs in the browser, on a phone or a desktop: [Angry Paper Bird](https://sahandrb.github.io/paper-airplane-m1/). The page is [`docs/index.html`](docs/index.html). GitHub Pages should serve the `docs/` folder on `main`.
+The same model runs in the browser, on a phone or a desktop: Angry Paper Bird. The browser lab is [`docs/index.html`](docs/index.html).
 
 ![Presets A–D launched together: the slower throws glide, D loops](docs/images/hook_four_throws.gif)
 
@@ -50,7 +50,7 @@ The state is true airspeed \(V\), flight-path angle \(\gamma\), altitude \(h\), 
 
 ## Angry Paper Bird
 
-[Angry Paper Bird](https://sahandrb.github.io/paper-airplane-m1/). No install. It is the page in `docs/`.
+Open `docs/index.html` locally in a browser. No install.
 
 Aim with the sliders, then sling. The fork pulls back and snaps; the path that follows is still the point-mass flight.
 
