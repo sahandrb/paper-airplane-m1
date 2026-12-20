@@ -44,6 +44,7 @@ header {
   column-gap: 12px;
   row-gap: 1px;
   align-items: center;
+  min-width: 0;
   padding: 12px 14px 10px;
 }
 
@@ -72,26 +73,28 @@ h1 {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 10px;
   margin: 4px 0 0;
   min-width: 0;
   max-width: 100%;
 }
 
-.byline-id {
+.byline-person {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 40px;
   min-width: 0;
+  max-width: 100%;
 }
 
 .byword {
   color: var(--accent);
   font-size: 0.68rem;
   font-weight: 750;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  flex: none;
 }
 
 .byline-name {
@@ -101,10 +104,11 @@ h1 {
   color: var(--paper);
   font-size: 0.92rem;
   font-weight: 650;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   line-height: 1.15;
   text-decoration: none;
   padding: 0 1px;
+  white-space: nowrap;
 }
 
 .byline-name:hover { color: #fff; }
@@ -125,6 +129,7 @@ h1 {
   font-weight: 750;
   letter-spacing: 0.01em;
   line-height: 1;
+  flex: none;
 }
 
 .gh-badge:hover { filter: brightness(1.05); }
@@ -487,21 +492,45 @@ input[type="range"]::-moz-range-thumb {
 .actions button:disabled { opacity: 0.38; }
 
 .credit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 0;
+  row-gap: 0;
   margin: 0;
-  padding: 2px 14px 14px;
+  padding: 2px 12px 12px;
   color: #d5dde6;
   font-size: 0.84rem;
   text-align: center;
-  line-height: 1.45;
+  line-height: 1.3;
+}
+
+.credit-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.credit-item:not(:last-child)::after {
+  content: "·";
+  margin-left: 8px;
+  margin-right: 8px;
+  color: #9aa6b2;
+  font-weight: 500;
 }
 
 .credit a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
-  padding: 0 3px;
+  padding: 0 2px;
   color: #f8e7b0;
   font-weight: 700;
-  line-height: 44px;
+  line-height: 1.2;
   text-decoration: underline;
   text-decoration-color: rgba(240, 193, 74, 0.75);
   text-decoration-thickness: 1px;
@@ -524,20 +553,20 @@ input[type="range"]::-moz-range-thumb {
 
   header {
     grid-column: 1 / -1;
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
-      "kicker kicker kicker best"
-      "title byline . best";
+      "kicker kicker best"
+      "title byline best";
     column-gap: 16px;
     row-gap: 2px;
     padding: 14px 18px 12px;
   }
 
-  h1 { margin: 0; font-size: 1.6rem; }
+  h1 { margin: 0; font-size: 1.55rem; white-space: nowrap; }
 
   .byline { margin: 0 0 1px; }
 
-  .byline-name { font-size: 1rem; }
+  .byline-name { font-size: 0.98rem; }
 
   .stage {
     grid-column: 1;
@@ -582,11 +611,11 @@ input[type="range"]::-moz-range-thumb {
     padding: 6px 10px;
   }
 
-  h1 { margin: 0; font-size: 1.05rem; }
+  h1 { margin: 0; font-size: 1.05rem; white-space: nowrap; }
 
   .byline { margin: 0; }
 
-  .byline-id, .byline-name, .gh-badge { min-height: 32px; }
+  .byline-person, .byline-name, .gh-badge { min-height: 32px; }
 
   .byline-name { font-size: 0.82rem; padding: 0 1px; }
 
