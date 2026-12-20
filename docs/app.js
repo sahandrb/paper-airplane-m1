@@ -20,6 +20,15 @@
   var canvas = document.getElementById("view");
   var ctx = canvas.getContext("2d");
   var app = document.getElementById("app");
+  var launchedPreset = activePreset;
+
+  function trackEvent(name, data) {
+    try {
+      if (window.umami && typeof window.umami.track === "function") {
+        window.umami.track(name, data);
+      }
+    } catch (_) {}
+  }
 
   var els = {
     best: document.getElementById("best"),
@@ -237,6 +246,12 @@
     app.classList.add("scored");
     cam.ready = false;
     requestAnimationFrame(draw);
+    var totalScore = score.total;
+    var rangeMeters = score.range_m;
+    trackEvent("flight_complete", {
+      score: Math.round(totalScore),
+      range_m: Number(rangeMeters.toFixed(1))
+    });
   }
 
   function hideScore() {
@@ -613,6 +628,15 @@
   }
 
   function launch() {
+    var currentPresetOrCustom = activePreset || "custom";
+    var windEnabled = !!design.wind_gust;
+    var isReplay = false;
+    launchedPreset = currentPresetOrCustom;
+    trackEvent("launch", {
+      preset: currentPresetOrCustom,
+      wind: Boolean(windEnabled),
+      replay: Boolean(isReplay)
+    });
     armFlight(PaperSim.simulate(design));
   }
 
@@ -621,9 +645,17 @@
       return;
     }
     var flight = played;
+    var currentPresetOrCustom = launchedPreset || "custom";
     design = Object.assign({}, playedDesign);
+    var windEnabled = !!design.wind_gust;
+    var isReplay = true;
     activePreset = null;
     syncSliders();
+    trackEvent("launch", {
+      preset: currentPresetOrCustom,
+      wind: Boolean(windEnabled),
+      replay: Boolean(isReplay)
+    });
     armFlight(flight);
   }
 
@@ -689,6 +721,7 @@
   for (var i = 0; i < presetButtons.length; i++) {
     presetButtons[i].addEventListener("click", function (event) {
       var key = event.currentTarget.getAttribute("data-preset");
+      trackEvent("preset", { preset: key });
       if (playing) {
         playing = false;
         sling = null;
