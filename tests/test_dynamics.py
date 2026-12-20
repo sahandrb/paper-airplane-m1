@@ -5,7 +5,7 @@ import inspect
 import numpy as np
 import pytest
 
-from paper_airplane import aero, dynamics, energy, equilibrium, linearize, simulation
+from paper_airplane import aero, dynamics, energy, equilibrium, flightlab, linearize, simulation
 from paper_airplane.config import DEFAULT_CONFIG
 from paper_airplane.dynamics import SpeedTooSmallError, rhs
 from paper_airplane.equilibrium import gamma_star_rad, v_star
@@ -28,7 +28,7 @@ def test_speed_below_v_eps_raises() -> None:
 
 
 def test_physics_modules_do_not_smooth_pitch_or_import_pygame() -> None:
-    modules = (aero, dynamics, energy, equilibrium, linearize, simulation)
+    modules = (aero, dynamics, energy, equilibrium, flightlab, linearize, simulation)
     for module in modules:
         assert not hasattr(module, "smooth_display_angle")
         assert "smooth_display_angle" not in inspect.getsource(module)

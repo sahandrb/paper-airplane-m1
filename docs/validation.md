@@ -36,6 +36,12 @@ That scale is fixed. Screen \(y\) grows downward, and one scale is used on both 
 
 The landing-range grid is 31 angles by 41 speeds. Its peak is computed. It lands near \(16\,\mathrm{m}\), near \(9.4\,\mathrm{m/s}\) and \(-8^\circ\). The value \(16\,\mathrm{m}\) is not stored as a constant.
 
+## Web lab
+
+The browser integrator is fixed-step RK4 with \(\Delta t = 0.001\,\mathrm{s}\), the same step the Python web-lab function uses. On the design CG, with no extra elevator and the wind off, that RK4 lands on the physical case-a numbers: range \(11.026\,\mathrm{m}\) and time \(3.157\,\mathrm{s}\). A level throw at \(V_*\) stays within \(10^{-5}\) of the SciPy physical case b. The four presets (Balanced, Long Glide, Nose-Heavy Dive, Tail-Heavy Stall), a level phugoid, and the headwind-gust case match between Python and the page to \(10^{-8}\) on the sampled path, and the integer scores match exactly.
+
+Balanced scores 86/100 (range 29, duration 12, stability 25, landing 20). Long Glide, at \(AR = 1.70\) and \(e = 0.95\), launches on its own equilibrium and scores 93. Nose-Heavy Dive scores 45, with the landing component at 1. Tail-Heavy Stall integrates pitch, spends the flight past the stall angle, and scores 16.
+
 ## Manual checklist
 
 - The slider rotates the ramp to \(\gamma_0\) and the dart to \(\alpha_* + \gamma_0\).
