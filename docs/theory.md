@@ -51,3 +51,11 @@ Stengel's rounded figures are \(\alpha \approx 9.3^\circ\), \(L/D \approx 5.2\),
 Reference integration runs to \(t = 6\,\mathrm{s}\) with no ground event, so altitude may be negative. Physical flight stops at the downward crossing of \(h = 0\).
 
 The coefficients are constant. There is no stall model. A real paper wing at low Reynolds number is not this idealisation, and Stengel's note that a paper wing may buckle above about \(5\,\mathrm{m/s}\) is a warning only. Case d remains a numerical demonstration. Monte Carlo speed and angle scatter is an assumption for a hand throw. It is not Stengel data. The airflow loudness follows the shape of dynamic pressure: the high-loop mix and the extra volume are both set by \((V / 3V*)^2\).
+
+## Web lab
+
+The browser page uses this same point mass. Wing area, aspect ratio, and Oswald efficiency change \(C_{L\alpha}\), \(\varepsilon\), \(C_{L*}\), and \(C_{D*}\) through the formulas above. Nothing else in the force equations changes.
+
+Center of gravity and elevator are a trim on that polar, not a new force. The aerodynamic center is the quarter chord. The design CG is 15% chord, so the static margin is 10%. The built-in moment balances \(C_{L*}\) there. Extra elevator is a plain flap of chord fraction 0.25: Glauert's \(\tau\) and quarter-chord moment slope, scaled by \(C_{L\alpha}/2\pi\). Trailing-edge up is negative flap in the usual sign. On the design CG with no extra elevator, the trim is exactly \((C_{L*}, C_{D*})\) and \(\alpha_*\), so the homework glide is unchanged. A steady headwind is added only to \(\dot r\). The gust is one vertical 1-cosine upwash, brought in as \(\Delta\alpha = \operatorname{atan2}(w_g, V)\).
+
+If the static margin is under 4% chord, or the trim angle passes 16°, the lock on \(\alpha\) is dropped. The page then integrates \(I_y \dot q = \bar q S c C_m\) with \(\dot\alpha = q - \dot\gamma\). Past 16° the lift blends toward a flat plate and the center of pressure moves aft. The 16° break, the pitch inertia (radius of gyration \(0.28c\)), and \(C_{m_q} = -0.35\) are illustrations for a low-Reynolds paper wing. They are not in Example 1.3-1, and they are off on every homework case.
